@@ -1,7 +1,6 @@
 // Shared by both editions on rkj-games.github.io. No Google code before opt-in.
 (() => {
   const id = 'G-2B021Q0ZY4';
-  const key = 'evils-doom.analytics';
   const settings = document.getElementById('analytics');
   const edition = settings.dataset.edition;
   const dialog = document.getElementById('cookies');
@@ -43,24 +42,10 @@
     document.head.append(script);
   }
 
-  settings.addEventListener('click', () => dialog.showModal());
-  for (const button of dialog.querySelectorAll('button')) {
-    button.addEventListener('click', () => {
-      try { localStorage.setItem(key, button.value); } catch {}
-      dialog.close();
-      apply(button.value === 'true');
-    });
-  }
-  window.addEventListener('storage', event => {
-    if (event.key !== key && event.key !== null) return;
-    dialog.close();
-    apply(event.newValue === 'true');
-  });
+  const syncChoice = () => apply(dialog.dataset.allowed === 'true');
+  dialog.addEventListener('preferencechange', syncChoice);
   window.addEventListener('game-started', () => {
     if (enabled && loaded) tag('event', 'game_start', {edition});
   }, {once: true});
-  let saved;
-  try { saved = localStorage.getItem(key); } catch {}
-  apply(saved === 'true');
-  if (saved !== 'true' && saved !== 'false') dialog.showModal();
+  syncChoice();
 })();

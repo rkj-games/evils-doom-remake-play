@@ -23,7 +23,7 @@ button{font:inherit;font-weight:650;padding:.8rem 1.7rem;background:#edc27a;colo
 button:hover{background:#ffdc96}button:disabled{opacity:.6;cursor:wait}
 #status{font-size:.95rem;color:#f7d59b}
 </style>
-  <script defer src="./metrics.js?v=2"></script>
+  <script defer src="./metrics.js?v=3"></script>
 <style>
 #analytics {background:none;border:0;color:#e5c48e;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:0;padding:5px 0}
 #cookies {box-sizing:border-box;position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom));margin:0 auto;width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:20px;background:#211d1b;color:#f4ebdf;border:1px solid #796041;border-radius:12px;box-shadow:0 8px 36px #0009;text-align:left;font:15px/1.45 system-ui,sans-serif}
@@ -58,4 +58,31 @@ button:hover{background:#ffdc96}button:disabled{opacity:.6;cursor:wait}
     <button type="button" value="true">Accept all</button>
   </div>
 </dialog>
+<script>
+(() => {
+  // Keep the choice available even when analytics scripts are blocked.
+  const key = 'evils-doom.cookie-choice';
+  const dialog = document.getElementById('cookies');
+  function showChoice(value) {
+    const decided = value === 'true' || value === 'false';
+    dialog.dataset.allowed = String(value === 'true');
+    if (decided) dialog.close();
+    else if (!dialog.open) dialog.showModal();
+    dialog.dispatchEvent(new Event('preferencechange'));
+  }
+  document.getElementById('analytics').addEventListener('click', () => dialog.showModal());
+  for (const button of dialog.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      try { localStorage.setItem(key, button.value); } catch {}
+      showChoice(button.value);
+    });
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) showChoice(event.newValue);
+  });
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  showChoice(saved);
+})();
+</script>
 </body></html>
