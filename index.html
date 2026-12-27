@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100f13">
+<title>Evil’s Doom · HD Remake</title>
+<style>
+@font-face{font-family:Grenze;src:url('GrenzeGotisch-VF.ttf')}
+*{box-sizing:border-box}
+body{margin:0;background:#100f13;color:#eee6d8;font:16px/1.6 system-ui,sans-serif}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;outline:none;touch-action:none}
+main{position:absolute;inset:0;overflow:auto;display:flex;background:radial-gradient(ellipse at top,#403027 0,transparent 65%),#100f13;padding:24px 16px;text-align:center}
+main[hidden]{display:none}
+section{width:min(100%,34rem);margin:auto;padding:2rem 1rem}
+header{font:600 clamp(3.6rem,12vw,6rem)/1 Grenze,serif;color:#f3ce82;text-shadow:0 3px 1px #130c08}
+h1{font-size:.82rem;margin:.8rem 0 2rem;color:#d6b482;letter-spacing:.35em;text-transform:uppercase}
+p{max-width:26rem;margin:1rem auto}
+small,footer{display:block;color:#beb2a5;font-size:.86rem}
+footer{border-top:1px solid #564437;padding-top:1.2rem;margin-top:1.8rem}
+a{color:#efcd91}
+button{font:inherit;font-weight:650;padding:.8rem 1.7rem;background:#edc27a;color:#24180d;border:1px solid #ffe4a8;border-radius:5px;cursor:pointer;margin:.65rem 0}
+button:hover{background:#ffdc96}button:disabled{opacity:.6;cursor:wait}
+#status{font-size:.95rem;color:#f7d59b}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Game" oncontextmenu="return false"></canvas>
+<main id="setup"><section>
+<header>Evil’s Doom</header><h1>HD Remake</h1>
+<p>Choose your original game archive to play.<br>Use a WHDLoad v1.8 or Meynaf HD v1.9 <strong>.lha</strong> file.</p>
+<input id="archive" hidden type="file" accept=".lha,.lzh">
+<button id="choose" type="button">Choose game archive</button>
+<p id="status" role="status" hidden></p>
+<small>Your archive stays on this device. Choose it again each visit.<br>Game saves are stored in this browser.</small>
+<footer>Unofficial, noncommercial fan project.<br>Original game © Olympia Entertainment Group and its creators.<br><a href="https://github.com/rkj-games/evils-doom-remake-play/issues">Rights and takedown requests</a></footer>
+</section></main>
+<script src="audio.js"></script>
+<script src="index.js"></script>
+<script type="module" src="play.mjs"></script>
+</body></html>
