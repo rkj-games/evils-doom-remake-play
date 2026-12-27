@@ -23,7 +23,17 @@ button{font:inherit;font-weight:650;padding:.8rem 1.7rem;background:#edc27a;colo
 button:hover{background:#ffdc96}button:disabled{opacity:.6;cursor:wait}
 #status{font-size:.95rem;color:#f7d59b}
 </style>
-  <script defer src="./metrics.js"></script>
+  <script defer src="./metrics.js?v=2"></script>
+<style>
+#analytics {background:none;border:0;color:#e5c48e;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:0;padding:5px 0}
+#cookies {box-sizing:border-box;position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom));margin:0 auto;width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:20px;background:#211d1b;color:#f4ebdf;border:1px solid #796041;border-radius:12px;box-shadow:0 8px 36px #0009;text-align:left;font:15px/1.45 system-ui,sans-serif}
+#cookies::backdrop {background:#05040770}
+#cookies h2 {margin:0;color:#f1ce91;font:600 19px/1.25 system-ui,sans-serif}
+#cookies p {margin:8px 0 16px;color:#e0d6cb}
+#cookies div {display:flex;gap:10px;flex-wrap:wrap}
+#cookies button {flex:1 0 120px;margin:0;padding:11px 6px;color:#ffe0a6;background:#34291e;border:1px solid #c9a26a;border-radius:6px;font:600 14px/1.5 system-ui,sans-serif;cursor:pointer}
+#cookies button:hover,#cookies button:focus-visible {background:#f0ca89;color:#21180f}
+</style>
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="Game" oncontextmenu="return false"></canvas>
@@ -34,10 +44,18 @@ button:hover{background:#ffdc96}button:disabled{opacity:.6;cursor:wait}
 <button id="choose" type="button">Choose game archive</button>
 <p id="status" role="status" hidden></p>
 <small>Your archive stays on this device. Choose it again each visit.<br>Game saves are stored in this browser.</small>
-<small style="margin-top:1rem"><label><input type="checkbox" id="analytics" autocomplete="off" data-edition="hd"> Allow Google Analytics cookies to measure visits and game starts in both editions. Optional. Uncheck here anytime.</label></small>
+<small style="margin-top:1rem"><button type="button" id="analytics" data-edition="hd" aria-haspopup="dialog">Cookie settings</button></small>
 <footer>Unofficial, noncommercial fan project.<br>Original game © Olympia Entertainment Group and its creators.<br><a href="https://github.com/rkj-games/evils-doom-remake-play/issues">Rights and takedown requests</a></footer>
 </section></main>
 <script src="audio.js"></script>
 <script src="index.js"></script>
 <script type="module" src="play.mjs"></script>
+<dialog id="cookies" aria-labelledby="cookie-title" aria-describedby="cookie-info">
+  <h2 id="cookie-title">Cookie preferences</h2>
+  <p id="cookie-info">We store your settings and saves on this device. With your permission, Google Analytics uses cookies to count visits and game starts in Classic and HD.</p>
+  <div>
+    <button type="button" value="false">Essential only</button>
+    <button type="button" value="true">Accept all</button>
+  </div>
+</dialog>
 </body></html>

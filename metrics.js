@@ -2,14 +2,16 @@
 (() => {
   const id = 'G-2B021Q0ZY4';
   const key = 'evils-doom.analytics';
-  const box = document.getElementById('analytics');
-  const edition = box.dataset.edition;
+  const settings = document.getElementById('analytics');
+  const edition = settings.dataset.edition;
+  const dialog = document.getElementById('cookies');
+  let enabled = false;
   let loaded = false;
 
   function tag() { window.dataLayer.push(arguments); }
 
   function apply(allowed) {
-    box.checked = allowed;
+    enabled = allowed;
     window['ga-disable-' + id] = !allowed;
     if (!allowed) {
       for (const name of document.cookie.split(';').map(pair => pair.trim().split('=')[0])) {
@@ -41,17 +43,24 @@
     document.head.append(script);
   }
 
-  box.addEventListener('change', () => {
-    try { localStorage.setItem(key, String(box.checked)); } catch {}
-    apply(box.checked);
-  });
+  settings.addEventListener('click', () => dialog.showModal());
+  for (const button of dialog.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      try { localStorage.setItem(key, button.value); } catch {}
+      dialog.close();
+      apply(button.value === 'true');
+    });
+  }
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) apply(event.newValue === 'true');
+    if (event.key !== key && event.key !== null) return;
+    dialog.close();
+    apply(event.newValue === 'true');
   });
   window.addEventListener('game-started', () => {
-    if (box.checked && loaded) tag('event', 'game_start', {edition});
+    if (enabled && loaded) tag('event', 'game_start', {edition});
   }, {once: true});
-  let saved = false;
-  try { saved = localStorage.getItem(key) === 'true'; } catch {}
-  apply(saved);
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  apply(saved === 'true');
+  if (saved !== 'true' && saved !== 'false') dialog.showModal();
 })();
