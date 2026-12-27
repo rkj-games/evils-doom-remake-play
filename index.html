@@ -23,6 +23,7 @@ button{font:inherit;font-weight:650;padding:.8rem 1.7rem;background:#edc27a;colo
 button:hover{background:#ffdc96}button:disabled{opacity:.6;cursor:wait}
 #status{font-size:.95rem;color:#f7d59b}
 </style>
+  <script defer src="./metrics.js"></script>
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="Game" oncontextmenu="return false"></canvas>
@@ -33,6 +34,7 @@ button:hover{background:#ffdc96}button:disabled{opacity:.6;cursor:wait}
 <button id="choose" type="button">Choose game archive</button>
 <p id="status" role="status" hidden></p>
 <small>Your archive stays on this device. Choose it again each visit.<br>Game saves are stored in this browser.</small>
+<small style="margin-top:1rem"><label><input type="checkbox" id="analytics" autocomplete="off" data-edition="hd"> Allow Google Analytics cookies to measure visits and game starts in both editions. Optional. Uncheck here anytime.</label></small>
 <footer>Unofficial, noncommercial fan project.<br>Original game © Olympia Entertainment Group and its creators.<br><a href="https://github.com/rkj-games/evils-doom-remake-play/issues">Rights and takedown requests</a></footer>
 </section></main>
 <script src="audio.js"></script>
